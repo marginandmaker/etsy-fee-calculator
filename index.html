@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Etsy Fee & Profit Calculator | Margin & Maker</title>
+<meta name="description" content="Free Etsy fee calculator. Enter your price, shipping and costs to see your real net profit and margin after listing, transaction, payment processing and Offsite Ads fees.">
+<style>
+:root{--teal:#1F4E5F;--amber:#F2A93B;--cream:#FAF5EC;--ink:#1b2b31;--red:#b3261e;--green:#1e7a46}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.45}
+header{background:var(--teal);color:#fff;padding:20px 16px}
+header .in,main,footer .in{max-width:720px;margin:0 auto}
+.brand{font-weight:700;letter-spacing:.3px;color:var(--amber);font-size:14px;text-transform:uppercase}
+h1{margin:6px 0 4px;font-size:26px;line-height:1.2}
+header p{margin:0;opacity:.9;font-size:15px}
+main{padding:16px}
+.card{background:#fff;border-radius:14px;padding:16px;margin-bottom:16px;box-shadow:0 1px 4px rgba(31,78,95,.12)}
+.card h2{margin:0 0 12px;font-size:17px;color:var(--teal)}
+label{display:block;font-size:14px;font-weight:600;margin:12px 0 4px}
+.hint{font-weight:400;color:#5b6b71;font-size:12.5px}
+.field{position:relative}
+.field span{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:#5b6b71}
+input[type=number],select{width:100%;font-size:18px;padding:11px 12px 11px 26px;border:1.5px solid #d4cdbd;border-radius:10px;background:#fff;color:var(--ink)}
+select{padding-left:12px}
+input:focus,select:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(31,78,95,.15)}
+.row{display:flex;gap:10px}.row>div{flex:1}
+.chk{display:flex;align-items:center;gap:10px;margin-top:14px;font-size:15px}
+.chk input{width:20px;height:20px;accent-color:var(--teal)}
+#result{border:2px solid var(--teal)}
+.big{font-size:38px;font-weight:800;margin:2px 0}
+.good{color:var(--green)}.bad{color:var(--red)}
+.pill{display:inline-block;padding:3px 10px;border-radius:99px;background:var(--cream);font-weight:700;font-size:14px;color:var(--teal)}
+.warn{background:#fdecea;color:var(--red);border-radius:10px;padding:10px 12px;margin:10px 0;font-weight:600;font-size:14px;display:none}
+.low{background:#fff4de;color:#7a5200;border-radius:10px;padding:10px 12px;margin:10px 0;font-size:14px;display:none}
+table{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}
+td{padding:7px 0;border-bottom:1px solid #eee}td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+tr.tot td{font-weight:800;border-bottom:none;border-top:2px solid var(--teal)}
+.target{background:var(--cream);border-radius:10px;padding:12px;margin-top:12px;font-size:15px}
+.cta{background:var(--teal);color:#fff}
+.cta h2{color:var(--amber)}
+.cta a{display:inline-block;background:var(--amber);color:#1b2b31;font-weight:700;text-decoration:none;padding:11px 16px;border-radius:10px;margin-top:8px}
+.cta p{margin:4px 0;font-size:15px}
+footer{padding:4px 16px 28px;font-size:12.5px;color:#5b6b71}
+footer a{color:var(--teal)}
+</style>
+</head>
+<body>
+<header><div class="in">
+<div class="brand">Margin &amp; Maker</div>
+<h1>Free Etsy Fee &amp; Profit Calculator</h1>
+<p>See what you really keep from each sale, after Etsy takes its cut.</p>
+</div></header>
+<main>
+<div class="card">
+<h2>Your numbers</h2>
+<label for="price">Item price <span class="hint">what the buyer pays for the item</span></label>
+<div class="field"><span>$</span><input id="price" type="number" inputmode="decimal" min="0" step="0.01" value="30"></div>
+<div class="row">
+<div><label for="shipCharged">Shipping you charge <span class="hint">to buyer</span></label>
+<div class="field"><span>$</span><input id="shipCharged" type="number" inputmode="decimal" min="0" step="0.01" value="5"></div></div>
+<div><label for="shipCost">Shipping you pay <span class="hint">label cost</span></label>
+<div class="field"><span>$</span><input id="shipCost" type="number" inputmode="decimal" min="0" step="0.01" value="5"></div></div>
+</div>
+<label for="materials">Materials &amp; packaging <span class="hint">per item</span></label>
+<div class="field"><span>$</span><input id="materials" type="number" inputmode="decimal" min="0" step="0.01" value="8"></div>
+<label for="labor">Your time <span class="hint">optional: hours per item x your hourly pay</span></label>
+<div class="field"><span>$</span><input id="labor" type="number" inputmode="decimal" min="0" step="0.01" value="0"></div>
+<div class="chk"><input id="listing" type="checkbox" checked><label for="listing" style="margin:0;font-weight:400">Include the $0.20 listing fee</label></div>
+<div class="chk"><input id="offsite" type="checkbox"><label for="offsite" style="margin:0;font-weight:400">Order came from an Etsy Offsite Ad</label></div>
+<div id="offsiteRate" style="display:none">
+<label for="rate">Offsite Ads rate <span class="hint">based on your last 12 months of sales</span></label>
+<select id="rate"><option value="15">15% (shop under $10,000 a year)</option><option value="12">12% (shop $10,000+ a year)</option></select>
+</div>
+<label for="reg">Regulatory operating fee <span class="hint">% of sale, optional. Applies in some countries only</span></label>
+<div class="field"><span>%</span><input id="reg" type="number" inputmode="decimal" min="0" step="0.01" value="0"></div>
+</div>
+
+<div class="card" id="result">
+<h2>Your real profit</h2>
+<div class="big" id="net">$0.00</div>
+<div><span class="pill" id="margin">0% margin</span> <span class="hint">of what the buyer pays</span></div>
+<div class="warn" id="warn"></div>
+<div class="low" id="low"></div>
+<table id="rows"></table>
+<div class="target">
+<label for="target" style="margin-top:0">Want a target margin? <span class="hint">We will find your price</span></label>
+<div class="field"><span>%</span><input id="target" type="number" inputmode="decimal" min="0" max="80" step="1" value="30"></div>
+<p id="targetOut" style="margin:10px 0 0"></p>
+</div>
+</div>
+
+<div class="card cta">
+<h2>Want to price your whole shop?</h2>
+<p>The Handmade Pricing &amp; Cost Calculator spreadsheet handles every product, your time and your overhead in one place.</p>
+<a href="https://marginandmaker.gumroad.com/l/handmade-pricing-calculator">See the spreadsheet</a>
+</div>
+</main>
+<footer><div class="in">
+<p>Fee rates used (US sellers, Etsy Payments): $0.20 listing fee, 6.5% transaction fee on item price plus shipping, 3% + $0.25 payment processing on the order total, Offsite Ads 15% (12% for shops over $10,000 a year) when an order comes from an Offsite Ad. Sources: <a href="https://www.etsy.com/legal/fees/">etsy.com/legal/fees</a>, <a href="https://help.etsy.com/hc/en-us/articles/115015628847-What-are-Payment-Processing-Fees-for-Selling-on-Etsy">payment processing fees</a>, <a href="https://help.etsy.com/hc/en-us/articles/360000338367-How-Etsy-s-Offsite-Ads-Work">Offsite Ads</a>. Checked November 27, 2026. Rates vary by country and can change, so confirm in your Etsy Shop Manager. Sales tax, currency conversion and Etsy Ads are not included. This is an estimate, not financial advice.</p>
+<p>Not affiliated with Etsy. &copy; Margin &amp; Maker</p>
+</div></footer>
+<script>
+const $=id=>document.getElementById(id);
+const n=id=>Math.max(0,parseFloat($(id).value)||0);
+const m=v=>'$'+v.toFixed(2);
+function calc(){
+  const P=n('price'),S=n('shipCharged'),SC=n('shipCost'),M=n('materials'),L=n('labor');
+  const listing=$('listing').checked?0.20:0;
+  const off=$('offsite').checked;
+  $('offsiteRate').style.display=off?'block':'none';
+  const offPct=off?parseFloat($('rate').value)/100:0;
+  const regPct=n('reg')/100;
+  const R=P+S;
+  const trans=0.065*R, proc=0.03*R+(R>0?0.25:0), ad=offPct*R, reg=regPct*R;
+  const fees=trans+proc+ad+reg+listing;
+  const costs=SC+M+L;
+  const net=R-fees-costs;
+  const mar=R>0?net/R*100:0;
+  const rows=[['Buyer pays (item + shipping)',m(R)],['Transaction fee (6.5%)','-'+m(trans)],['Payment processing (3% + $0.25)','-'+m(proc)]];
+  if(listing)rows.push(['Listing fee','-'+m(listing)]);
+  if(off)rows.push(['Offsite Ads fee ('+(offPct*100)+'%)','-'+m(ad)]);
+  if(regPct)rows.push(['Regulatory operating fee','-'+m(reg)]);
+  rows.push(['Etsy fees total','-'+m(fees)]);
+  rows.push(['Shipping you pay','-'+m(SC)]);
+  rows.push(['Materials &amp; packaging','-'+m(M)]);
+  if(L)rows.push(['Your time','-'+m(L)]);
+  $('rows').innerHTML=rows.map(r=>'<tr><td>'+r[0]+'</td><td>'+r[1]+'</td></tr>').join('')+'<tr class="tot"><td>Net profit</td><td>'+(net<0?'-':'')+m(Math.abs(net))+'</td></tr>';
+  const nb=$('net');nb.textContent=(net<0?'-':'')+m(Math.abs(net));nb.className='big '+(net<0?'bad':'good');
+  $('margin').textContent=mar.toFixed(1)+'% margin';
+  const w=$('warn'),lo=$('low');
+  if(net<0){w.style.display='block';w.textContent='You lose '+m(-net)+' on every sale at these numbers. Raise your price or cut costs.'}else w.style.display='none';
+  if(net>=0&&mar<15){lo.style.display='block';lo.textContent='Thin margin. A refund, a sale discount or an Offsite Ad order could push this into a loss.'}else lo.style.display='none';
+  const T=Math.min(80,n('target'))/100;
+  const pct=0.065+0.03+offPct+regPct;
+  const den=1-pct-T;
+  if(den>0){
+    const Rn=(0.25+listing+costs)/den;
+    const Pn=Rn-S;
+    $('targetOut').innerHTML=Pn>=0?'To keep a <b>'+(T*100).toFixed(0)+'%</b> margin, price this item at <b>'+m(Pn)+'</b> (with the same shipping charge).':'Your shipping charge already covers this target.';
+  }else $('targetOut').textContent='That target is not reachable with these fee rates.';
+}
+document.querySelectorAll('input,select').forEach(e=>e.addEventListener('input',calc));
+calc();
+</script>
+</body>
+</html>
